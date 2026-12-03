@@ -3,84 +3,70 @@
 **The British College (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (In Progress)
 ```
 
 ---
 
-## 🎉 Step 1 Completed!
-Excellent work refactoring `ArrayProcessor`! You eliminated the expensive loop termination anti-pattern and added defensive null handling.
+## 🎉 Step 2 Completed!
+Outstanding! You built a robust, documented checked exception with support for message descriptions and nested exception chaining.
 
 ---
 
-## 🌿 Branching for Step 2
+## 🌿 Branching for Step 3
 
-Create your feature branch for Step 2:
+Create your feature branch for Step 3:
 
 ```bash
 git checkout main
 git pull origin main
-git checkout -b feature/step2-custom-exception
+git checkout -b feature/step3-menu-validation
 ```
 
 ---
 
-## 📝 Step 2: Building Custom Domain Exceptions
+## 📝 Step 3: Menu Validation, Contract Enforcement & Defensive Caller
 
-Standard Java exceptions like `IllegalArgumentException` or `Exception` are often too generic to describe business domain logic. In professional systems (and in your SSD team project), you define **custom exceptions** that encapsulate domain-specific errors.
+Now you will wire `InvalidOptionException` into a business component: the `Menu` class.
 
-Open [`src/main/java/exceptions/InvalidOptionException.java`](src/main/java/exceptions/InvalidOptionException.java).
+Open [`src/main/java/exceptions/Menu.java`](src/main/java/exceptions/Menu.java).
 
-### Your Step 2 Tasks:
+### Your Step 3 Tasks:
 
-1. **Verify Class Inheritance:**
-   * Ensure `InvalidOptionException` extends `java.lang.Exception`:
+1. **Implement `displayMenuOption(int opt)`:**
+   * Method signature must declare `throws InvalidOptionException`:
      ```java
-     public class InvalidOptionException extends Exception
+     public void displayMenuOption(int opt) throws InvalidOptionException
      ```
-   * *Notice:* Because it extends `Exception` (and not `RuntimeException`), it is a **Checked Exception**. Callers are strictly required by the Java compiler to handle it via `try-catch` or declare it via `throws`.
-
-2. **Implement Required Constructors:**
-   * Default no-arg constructor:
+   * Validate the input option. Valid options are between `1` and `3` inclusive (`1`, `2`, `3`).
+   * If `opt < 1 || opt > 3`:
      ```java
-     public InvalidOptionException() {
-         super();
-     }
+     throw new InvalidOptionException("The option must be between 1 and 3");
      ```
-   * Constructor with error message:
+   * If valid, print to standard output:
      ```java
-     public InvalidOptionException(String message) {
-         super(message);
-     }
-     ```
-   * Constructor with message and nested cause (exception chaining):
-     ```java
-     public InvalidOptionException(String message, Throwable cause) {
-         super(message, cause);
-     }
+     System.out.println("Menu option " + opt + " selected");
      ```
 
-3. **Complete Javadoc Documentation:**
-   * Add a complete class-level Javadoc comment including your name in an `@author` tag:
-     ```java
-     /**
-      * Custom checked exception thrown when an invalid menu choice is submitted.
-      * 
-      * @author Sudan Pudasaini
-      */
-     ```
+2. **Inspect and Test `selectOption(String optStr)`:**
+   * Review how `selectOption` wraps `Integer.parseInt` in a `try-catch (NumberFormatException e)` block and rethrows it as an `InvalidOptionException` with the original exception chained as the cause.
 
-4. **Verify locally:**
+3. **Run the Defensive `Driver.java`:**
+   * Open [`src/main/java/exceptions/Driver.java`](src/main/java/exceptions/Driver.java).
+   * Run `Driver.main()` to observe defensive `try-catch-finally` handling invalid options without crashing the program.
+
+4. **Verify all tests locally:**
    ```bash
-   mvn test -Dtest=Step1ArrayProcessorTest,Step2CustomExceptionTest
+   mvn test
    ```
+   All tests in `Step1ArrayProcessorTest`, `Step2CustomExceptionTest`, and `Step3MenuValidationTest` must pass!
 
 5. **Commit, Merge & Push:**
    ```bash
-   git add src/main/java/exceptions/InvalidOptionException.java
-   git commit -m "feat: implement InvalidOptionException with message passing and cause chaining"
+   git add src/main/java/exceptions/Menu.java
+   git commit -m "feat: enforce option bounds validation with InvalidOptionException"
    git checkout main
-   git merge feature/step2-custom-exception
+   git merge feature/step3-menu-validation
    git push origin main
    ```
-6. Check GitHub Actions! Pull `main` when finished to unlock **Step 3**.
+6. Check your GitHub Actions tab. When tests pass, you will receive your **Lab 4 Completion Badge**!
