@@ -3,70 +3,29 @@
 **The British College (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████████████████] Step 3 of 3 (In Progress)
+Progress: [████████████████████] 100% Completed! 🏆
 ```
 
 ---
 
-## 🎉 Step 2 Completed!
-Outstanding! You built a robust, documented checked exception with support for message descriptions and nested exception chaining.
+# 🎓 Congratulations! You Have Mastered Week 4!
+
+You have successfully completed the **Week 4 Exception Handling & Defensive Architecture** laboratory exercise!
 
 ---
 
-## 🌿 Branching for Step 3
-
-Create your feature branch for Step 3:
-
-```bash
-git checkout main
-git pull origin main
-git checkout -b feature/step3-menu-validation
-```
+### 🏆 Skills & Competencies Mastered:
+1. **Anti-Pattern Elimination:** You replaced an expensive `while(true)` exception loop with clean, idiomatic Java and defensive null checks.
+2. **Java Exception Hierarchy:** You understand the operational difference between `Error`, unchecked `RuntimeException`, and checked `Exception`.
+3. **Custom Domain Exceptions:** You authored `InvalidOptionException` with message passing, cause chaining, and Javadoc standards.
+4. **Contract Enforcement:** You practiced `throw` (action) vs `throws` (method declaration), validating domain bounds and protecting callers from corrupted states.
+5. **Git Branching Mastery:** You executed isolated feature branches for each step, keeping your `main` branch stable and deployable.
 
 ---
 
-## 📝 Step 3: Menu Validation, Contract Enforcement & Defensive Caller
+### 🚀 Direct Link to Coursework (Team Project):
+In your group software project, client nodes connect over network sockets. Applying what you learned today:
+* You will never terminate threads on bad client inputs or malformed protocol packets.
+* You will throw and catch domain exceptions like `ProtocolViolationException`, write informative error packets back to offending clients, and keep the server running 24/7!
 
-Now you will wire `InvalidOptionException` into a business component: the `Menu` class.
-
-Open [`src/main/java/exceptions/Menu.java`](src/main/java/exceptions/Menu.java).
-
-### Your Step 3 Tasks:
-
-1. **Implement `displayMenuOption(int opt)`:**
-   * Method signature must declare `throws InvalidOptionException`:
-     ```java
-     public void displayMenuOption(int opt) throws InvalidOptionException
-     ```
-   * Validate the input option. Valid options are between `1` and `3` inclusive (`1`, `2`, `3`).
-   * If `opt < 1 || opt > 3`:
-     ```java
-     throw new InvalidOptionException("The option must be between 1 and 3");
-     ```
-   * If valid, print to standard output:
-     ```java
-     System.out.println("Menu option " + opt + " selected");
-     ```
-
-2. **Inspect and Test `selectOption(String optStr)`:**
-   * Review how `selectOption` wraps `Integer.parseInt` in a `try-catch (NumberFormatException e)` block and rethrows it as an `InvalidOptionException` with the original exception chained as the cause.
-
-3. **Run the Defensive `Driver.java`:**
-   * Open [`src/main/java/exceptions/Driver.java`](src/main/java/exceptions/Driver.java).
-   * Run `Driver.main()` to observe defensive `try-catch-finally` handling invalid options without crashing the program.
-
-4. **Verify all tests locally:**
-   ```bash
-   mvn test
-   ```
-   All tests in `Step1ArrayProcessorTest`, `Step2CustomExceptionTest`, and `Step3MenuValidationTest` must pass!
-
-5. **Commit, Merge & Push:**
-   ```bash
-   git add src/main/java/exceptions/Menu.java
-   git commit -m "feat: enforce option bounds validation with InvalidOptionException"
-   git checkout main
-   git merge feature/step3-menu-validation
-   git push origin main
-   ```
-6. Check your GitHub Actions tab. When tests pass, you will receive your **Lab 4 Completion Badge**!
+*Great work, and see you in Week 5!*
