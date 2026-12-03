@@ -34,3 +34,6 @@ jobs:
         run: |
           chmod +x .github/scripts/check_progress.sh
           ./.github/scripts/check_progress.sh
+
+      - name: Run defensive Driver demonstration
+        run: java -cp target/classes exceptions.Driver
